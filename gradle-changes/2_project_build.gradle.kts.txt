@@ -1,0 +1,3 @@
+Open the PROJECT-level build.gradle.kts and add this line inside plugins { }:
+
+    alias(libs.plugins.ksp) apply false

@@ -1,0 +1,15 @@
+Open app/build.gradle.kts and add:
+
+plugins {
+    // ...existing plugins
+    alias(libs.plugins.ksp)
+}
+
+dependencies {
+    // ...existing dependencies
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+}
+
+Then click "Sync Now" in the yellow bar.
