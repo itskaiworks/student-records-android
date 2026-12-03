@@ -4,6 +4,8 @@ A simple Android app for managing student records. It lets you **Create, Read, U
 
 Built with **Kotlin**, **Jetpack Compose** and **Room**. The team used **Git**, **GitHub** and **Android Studio** to work together.
 
+Team Motto: TBD
+
 ## Screenshot
 
 _Add an emulator screenshot here once the app works:_
