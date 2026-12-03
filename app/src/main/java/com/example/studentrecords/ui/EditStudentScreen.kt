@@ -35,6 +35,7 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
+    var showDelete by remember { mutableStateOf(false) }
 
     LaunchedEffect(studentId) {
         viewModel.getStudent(studentId)?.let { student ->
@@ -107,7 +108,25 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
                 OutlinedButton(onClick = onDone) {
                     Text("Cancel")
                 }
+
+                OutlinedButton(onClick = { showDelete = true }) {
+                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                }
             }
+        }
+    }
+
+    if (showDelete) {
+        original?.let { student ->
+            DeleteConfirmDialog(
+                studentName = student.name,
+                onConfirm = {
+                    viewModel.deleteStudent(student)
+                    showDelete = false
+                    onDone()
+                },
+                onDismiss = { showDelete = false }
+            )
         }
     }
 }
