@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -23,6 +25,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.data.Student
+import com.example.studentrecords.util.validateStudent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -31,6 +34,7 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(studentId) {
         viewModel.getStudent(studentId)?.let { student ->
@@ -74,7 +78,32 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
                 modifier = Modifier.fillMaxWidth()
             )
 
+            error?.let {
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
+
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = {
+                    val message = validateStudent(name, course, yearText)
+                    val year = yearText.trim().toIntOrNull()
+                    when {
+                        message != null -> error = message
+                        year == null -> error = "Year level must be a number from 1 to 5"
+                        else -> original?.let { student ->
+                            viewModel.updateStudent(
+                                student.copy(
+                                    name = name.trim(),
+                                    course = course.trim(),
+                                    yearLevel = year
+                                )
+                            )
+                            onDone()
+                        }
+                    }
+                }) {
+                    Text("Save")
+                }
+
                 OutlinedButton(onClick = onDone) {
                     Text("Cancel")
                 }
