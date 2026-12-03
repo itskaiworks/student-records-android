@@ -6,6 +6,7 @@ Built with **Kotlin**, **Jetpack Compose** and **Room**. The team used **Git**, 
 
 Team Motto: Rest before you get tired
 
+Team Motto: Build it clean, break it early, fix it once.
 
 ## Screenshot
 
