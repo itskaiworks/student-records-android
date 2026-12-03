@@ -12,9 +12,17 @@ Team Motto: Build it clean, break it early, fix it once.
 
 ## Screenshot
 
-_Add an emulator screenshot here once the app works:_
+<p align="center">
+  <img width="341" height="715" alt="Screenshot 2026-12-03 094404" src="https://github.com/user-attachments/assets/5a193059-6bff-4c55-b236-39b32b508b12" />
+  <img width="338" height="718" alt="Screenshot 2026-12-03 094417" src="https://github.com/user-attachments/assets/02ff3a9c-41c5-48c1-b111-e70af65d7dd5" />
+</p>
 
-![Student Records app](screenshots/app.png)
+<p align="center">
+  <img width="340" height="726" alt="Screenshot 2026-12-03 094429" src="https://github.com/user-attachments/assets/c3ba85d0-ade7-46f8-8e14-ff3cf550c066" />
+  <img width="328" height="722" alt="Screenshot 2026-12-03 094439" src="https://github.com/user-attachments/assets/bdb01f5a-f519-4640-8741-c4da58c64da8" />
+  <img width="332" height="718" alt="Screenshot 2026-12-03 094450" src="https://github.com/user-attachments/assets/ff297fe0-70a3-4467-b98a-be8c37344354" />
+</p>
+
 
 ## Team
 
