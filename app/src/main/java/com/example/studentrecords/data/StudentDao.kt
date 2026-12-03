@@ -1,6 +1,10 @@
 package com.example.studentrecords.data
 
-import androidx.room.*
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -12,7 +16,7 @@ interface StudentDao {
     @Query(
         "SELECT * FROM students " +
         "WHERE name LIKE '%' || :search || '%' OR course LIKE '%' || :search || '%' " +
-        "ORDER BY name"
+        "ORDER BY name COLLATE NOCASE"
     )
     fun search(search: String): Flow<List<Student>>
 
